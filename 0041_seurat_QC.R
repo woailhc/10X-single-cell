@@ -10,7 +10,7 @@ library(Matrix)
 #  2. Locate CellRanger GEX outputs
 #############################################
 # Adjust base path to where your runs live
-gex_dirs <- Sys.glob("/Volumes/CAVD/internal/cellranger_result/G002_run0025/*_GEX/outs/filtered_feature_bc_matrix")
+gex_dirs <- Sys.glob("/~/cellranger_result/~/*_GEX/outs/filtered_feature_bc_matrix")
 
 cat("Found datasets:\n")
 print(gex_dirs)
