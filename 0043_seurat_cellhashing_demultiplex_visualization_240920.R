@@ -5,20 +5,20 @@ library(gridExtra)
 library(properties)
 library(combinat) 
 library(tidyseurat)
-cellranger_path <- "/Users/wuw5/Desktop/notes/20240920_CITEseq_230829_sorted/citeseq_240829/cellranger_result/feature_barcode/"
-AnalysisPath_PerRunPerPool <- "/Users/wuw5/Desktop/notes/20240920_CITEseq_230829_sorted/R/temp/"
-myPool_2 <- Read10X(data.dir = paste0(cellranger_path,"240829_P02_CSO/outs/filtered_feature_bc_matrix/"))
+cellranger_path <- "~/cellranger_result/feature_barcode/"
+AnalysisPath_PerRunPerPool <- "/temp/analysis_file/path"
+myPool_2 <- Read10X(data.dir = paste0(cellranger_path,"XXXX/outs/filtered_feature_bc_matrix/"))
 
 dim(myPool_2)
-### [1]    16 761
-### It means, there are 4 features/HashTags and 900 cells/barcodes
+### [1]    4 761
+### It means, there are 4 features/HashTags and 761 cellular barcodes
 
 rownames(myPool_2)
 ## [1] "HTO-0254" "HTO-0258" "APC"      "FITC"
 ### It means that the above are the 2 hashtags used in this experiment
 ### "HTO-0254" "HTO-0258" are the hashtags, and "APC"      "FITC" is actually a Probe
 matrix_02 <- as.data.frame(t(myPool_2))
-## Save the Data for "APC"      "FITC" into a Separate Variable
+## Save the Data for "APC","FITC" into a Separate Variable
 probe_names <- c("APC","FITC")
 Probe_data_2 <- myPool_2[probe_names, , drop = FALSE]
 ## drop = FALSE argument ensures that the result is returned as a matrix rather than a vector, which is useful if to maintain the same data structure
@@ -47,7 +47,6 @@ mySeurat_02 <- CreateSeuratObject(counts = myPool_CSO_2, assay = "HTO")
 mySeurat_02 <- NormalizeData(mySeurat_02, assay = "HTO", normalization.method = "LogNormalize")
 
 mySeurat_02 <- MULTIseqDemux(mySeurat_02, assay = "HTO", quantile = 0.75)
-
 
 Idents(mySeurat_02) <- "MULTI_ID"
 table(Idents(mySeurat_02))
