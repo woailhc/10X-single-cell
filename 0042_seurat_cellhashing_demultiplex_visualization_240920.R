@@ -276,7 +276,7 @@ APC_false_positive <- subset(APC_negative_cells, APC > 20)
 dim(APC_false_positive)
 p1 <- ggplot(mega_df, aes(x=pool_ID, y=APC)) + geom_jitter(aes(colour = MULTI_ID)) + theme_classic() + ggtitle("APC") + theme(axis.text=element_text(size=14), plot.title = element_text(size = 40, face = "bold"))
 p2 <- ggplot(mega_df, aes(x=pool_ID, y=FITC)) + geom_jitter(aes(colour = MULTI_ID)) + theme_classic() + ggtitle("FITC") + theme(axis.text=element_text(size=14), plot.title = element_text(size = 40, face = "bold"))
-
+##"/20240920_CITEseq_230829_sorted/R/seurat_demultiplex_visualization_240920.R"
 p3 <-  ggplot(APC_negative_cells, aes(x=FITC, y=APC, color = MULTI_ID)) + 
   geom_point(shape=16, size=4,alpha =0.7) + 
   theme_classic() + ggtitle("FITC VS APC count on the cells") +
