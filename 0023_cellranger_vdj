@@ -1,0 +1,8 @@
+#!/bin/bash
+module load cellranger
+#SBATCH --job-name VDJ
+#SBATCH --cpus-per-task=24 --mem=100g --time=24:00:00
+
+path0=/data/wuw5/G002_run0025/AAC5F2LHV
+GENOME=/fdb/cellranger/refdata-cellranger-vdj-GRCh38-alts-ensembl-7.0.0
+cellranger vdj --id=230828_P01_VDJ --fastqs=$path0 --reference=$GENOME --sample=230828_P01_VDJ
