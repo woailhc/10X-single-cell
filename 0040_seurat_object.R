@@ -10,7 +10,7 @@ library(Matrix)
 #  2. Locate all CellRanger GEX outputs
 #############################################
 # Adjust this path if needed
-gex_dirs <- Sys.glob("/Volumes/CAVD/internal/cellranger_result/G002_run0025/*_GEX/outs/filtered_feature_bc_matrix")
+gex_dirs <- Sys.glob("/~/cellranger_result/~/*_GEX/outs/filtered_feature_bc_matrix")
 
 cat("Found datasets:\n")
 print(gex_dirs)
@@ -83,6 +83,6 @@ FeatureScatter(seurat_merged, feature1 = "nCount_RNA", feature2 = "nFeature_RNA"
 #############################################
 #  8. (Optional) Save merged object for later
 #############################################
-saveRDS(seurat_merged, file = "/Users/wuw5/Desktop/notes/20250912_G002_FNA_seurat_scanpy/G002_run0025_merged_seurat.rds")
+saveRDS(seurat_merged, file = "/output/folder/XXXX_merged_seurat.rds")
 
 cat("✅ Script complete. QC metrics added and object saved.\n")
