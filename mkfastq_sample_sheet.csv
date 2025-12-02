@@ -1,3 +1,4 @@
-fastq_id,fastqs,feature_types
-test_sample1,/PATH/TO/bcl2fastq_output,Gene Expression
-test_sample2,/PATH/TO/bcl2fastq_output,VDJ
+Lane,Sample,Index
+1,GEX_sample,SI-TT-D9
+*,FB_sample,SI-NT-A1
+1,VDJ_sample,SI-TN-A1
