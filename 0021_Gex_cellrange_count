@@ -1,0 +1,9 @@
+#!/bin/bash
+module load cellranger
+#SBATCH --job-name gex_70_run
+#SBATCH --cpus-per-task=24 --mem=100g --time=24:00:00
+cellranger count --id=XXXX_GEX \
+                 --transcriptome=/fdb/cellranger/refdata-gex-GRCh38-2020-A \
+                 --fastqs=/data/~/AAC7T2FHV/outs/fastq_path \
+                 --sample=XXXX_GEX \
+                 --localcores=8 \
