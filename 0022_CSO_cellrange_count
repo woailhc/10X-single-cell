@@ -4,3 +4,9 @@ module load cellranger
 #SBATCH --cpus-per-task=24 --mem=100g --time=24:00:00
 
 cellranger count --id=XXXX_CSO --libraries=/~/XXXX_library.csv --feature-ref=/~/oligo_reference/XXXX_CSO_ref.csv --transcriptome=/fdb/cellranger/refdata-gex-GRCh38-2020-A
+# if running feature barcode without any gene expression data, use no-libraries flag
+
+cellranger count --id=<output_id> \
+--feature-ref=<path/to/feature_reference.csv> \
+--libraries=<path/to/libraries.csv> \
+--no-libraries
