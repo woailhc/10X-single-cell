@@ -1,0 +1,3 @@
+fastq_id,fastqs,feature_types
+test_sample1,/PATH/TO/bcl2fastq_output,Gene Expression
+test_sample2,/PATH/TO/bcl2fastq_output,VDJ
