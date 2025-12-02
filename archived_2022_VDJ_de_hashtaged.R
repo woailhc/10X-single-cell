@@ -1,23 +1,9 @@
-vdj_S1 <- read.csv('C:/Users/wuw5/Desktop/WW/Projects/G001_10X_test/cellranger_results/HTO1_2_eOT/filtered_contig_annotations.csv', sep=",")
-vdj_S2 <- read.csv('C:/Users/wuw5/Desktop/WW/Projects/G001_10X_test/cellranger_results/HTO1_2_KO11/filtered_contig_annotations.csv', sep=",")
-vdj_S3 <- read.csv('C:/Users/wuw5/Desktop/WW/Projects/G001_10X_test/cellranger_results/HTO3_4_5_eOT/filtered_contig_annotations.csv', sep=",")
-vdj_S4 <- read.csv('C:/Users/wuw5/Desktop/WW/Projects/G001_10X_test/cellranger_results/HTO3_4_5_KO11/filtered_contig_annotations.csv', sep=",")
-vdj_S5 <- read.csv('C:/Users/wuw5/Desktop/WW/Projects/G001_10X_test/cellranger_results/HTO6_7_8_9_10_eOT/filtered_contig_annotations.csv', sep=",")
-vdj_S6 <- read.csv('C:/Users/wuw5/Desktop/WW/Projects/G001_10X_test/cellranger_results/HTO6_7_KO11/filtered_contig_annotations.csv', sep=",")
-vdj_S7 <- read.csv('C:/Users/wuw5/Desktop/WW/Projects/G001_10X_test/cellranger_results/HTO7_8_9_10_KO11/filtered_contig_annotations.csv', sep=",")
 library(Seurat)
-
-CSO_1_seurat <- Read10X(data.dir = "C:/Users/wuw5/Desktop/WW/Projects/G001_10X_test/cellranger_results/HTO1_2_eOT/filtered_feature_bc_matrix")
+vdj_S1 <- read.csv('/cellranger_vdj_result/outs/filtered_contig_annotations.csv', sep=",")
+CSO_1_seurat <- Read10X(data.dir = "/cellranger_feature_barcode_result/outs/filtered_feature_bc_matrix")
 CSO_1 <- t(as.matrix(CSO_1_seurat))
 dim(CSO_1)
 #[1] 1225  10
-CSO_2_seurat <- Read10X(data.dir = "C:/Users/wuw5/Desktop/WW/Projects/G001_10X_test/cellranger_results/HTO1_2_KO11/filtered_feature_bc_matrix")
-CSO_2 <- t(as.matrix(CSO_2_seurat))
-CSO_3_seurat <- Read10X(data.dir = "C:/Users/wuw5/Desktop/WW/Projects/G001_10X_test/cellranger_results/HTO3_4_5_eOT/filtered_feature_bc_matrix")
-CSO_3 <- t(as.matrix(CSO_3_seurat))
-CSO_4_seurat <- Read10X(data.dir = "C:/Users/wuw5/Desktop/WW/Projects/G001_10X_test/cellranger_results/HTO3_4_5_KO11/filtered_feature_bc_matrix")
-CSO_4 <- t(as.matrix(CSO_4_seurat))
-
 
 HTO_251_S1 <- CSO_1[CSO_1[,1] >= 100,]
 HTO_252_S1 <- CSO_1[CSO_1[,2] >= 100,]
@@ -138,3 +124,4 @@ write.table(VDJ_0252_S2, "C:/Users/wuw5/Desktop/WW/Projects/G001_10X_test/R/De_h
 #write.table(VDJ_0252_S1, "C:/Users/wuw5/Desktop/WW/Projects/G001_10X_test/R/De_hashtaged/raw_VDJ_0252_S1.txt",quote = FALSE, sep="\t")
 #write.table(VDJ_0251_S2, "C:/Users/wuw5/Desktop/WW/Projects/G001_10X_test/R/De_hashtaged/raw_VDJ_0251_S2.txt",quote = FALSE, sep="\t")
 #write.table(VDJ_0252_S2, "C:/Users/wuw5/Desktop/WW/Projects/G001_10X_test/R/De_hashtaged/raw_VDJ_0252_S2.txt",quote = FALSE, sep="\t")
+
