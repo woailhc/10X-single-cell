@@ -72,8 +72,8 @@ cat(length(hk_genes_use), "housekeeping genes found in dataset\n")
 #############################################
 
 # percent housekeeping
-setwd("/Users/wuw5/Desktop/notes/20250912_G002_FNA_seurat_scanpy")
-source("FixCountsLayers_Seurat5.R")
+setwd("/working/directory/")
+source("source_004_FixCountsLayers_Seurat5.R")
 seurat_merged <- FixCountsLayers_Seurat5(seurat_merged)
 # Check available layers now
 Layers(seurat_merged[["RNA"]])
